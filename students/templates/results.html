@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Your Assessment Results</h2>
+
+        {% for assessment in assessments %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Skill: {{ assessment.skill }}</h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text"><strong>Question:</strong> {{ assessment.question }}</p>
+                <p class="card-text"><strong>Your Answer:</strong> 
+                    <span class="badge {{ assessment.is_correct | yesno:'bg-success,text-danger' }}">{{ assessment.user_answer }}</span>
+                </p>
+                <p class="card-text"><strong>Correct Answer:</strong> {{ assessment.correct_answer }}</p>
+                <p class="card-text"><strong>Feedback:</strong> {{ assessment.feedback }}</p>
+
+                {% if assessment.is_correct %}
+                <p class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> Correct!</p>
+                {% else %}
+                <p class="text-danger fw-bold"><i class="bi bi-x-circle-fill"></i> Incorrect</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="text-center mt-4">
+            <a href="{% url 'students:home' %}" class="btn btn-outline-primary">Go Back to Home</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

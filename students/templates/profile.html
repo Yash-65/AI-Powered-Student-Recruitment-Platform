@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 50px auto;
+        }
+        .btn-custom {
+            background-color: blue;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mt-4 mb-4">Edit Profile</h2>
+        <div class="form-container">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Education Field -->
+                <div class="mb-3">
+                    <label for="education" class="form-label">Education</label>
+                    <textarea name="education" id="education" class="form-control" rows="3" required>{{ profile.education }}</textarea>
+                </div>
+                
+                <!-- Experience Field -->
+                <div class="mb-3">
+                    <label for="experience" class="form-label">Experience</label>
+                    <textarea name="experience" id="experience" class="form-control" rows="4" required>{{ profile.experience }}</textarea>
+                </div>
+                
+                <!-- Skills Field -->
+                <div class="mb-3">
+                    <label for="skills" class="form-label">Skills (comma-separated)</label>
+                    <input type="text" name="skills" id="skills" class="form-control" value="{{ profile.skills }}" required>
+                </div>
+                
+                <!-- Resume Upload Field -->
+                <div class="mb-3">
+                    <label for="resume" class="form-label">Upload Resume</label>
+                    <input type="file" name="resume" id="resume" class="form-control">
+                </div>
+                
+                <!-- Portfolio Link Field -->
+                <div class="mb-3">
+                    <label for="portfolio_link" class="form-label">Portfolio Link</label>
+                    <input type="url" name="portfolio_link" id="portfolio_link" class="form-control" value="{{ profile.portfolio_link }}">
+                </div>
+                
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-custom btn-lg">Update Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS (Optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
